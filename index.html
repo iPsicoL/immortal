@@ -33,31 +33,67 @@
             color: var(--text-dark);
             font-family: 'Montserrat', sans-serif;
             display: flex;
-            flex-direction: column;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            padding: 20px 0;
+            padding: 1rem;
         }
 
         .calculator-container {
             background: var(--card-bg);
-            padding: 40px 50px;
+            padding: clamp(1.5rem, 5vw, 2.5rem);
             border-radius: 10px;
             box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
-            width: 90%;
+            width: 100%;
             max-width: 500px;
-            margin-bottom: auto;
-            margin-top: auto;
+            position: relative;
+        }
+
+        .lang-switcher {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            display: flex;
+            gap: 8px;
+        }
+
+        .lang-switcher button {
+            background: none;
+            border: 2px solid transparent;
+            border-radius: 50%;
+            padding: 2px;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: border-color 0.2s;
+        }
+
+        .lang-switcher button:hover {
+            border-color: var(--primary-blue);
+        }
+
+        .lang-switcher button.active {
+            border-color: var(--secondary-gray);
+        }
+
+        .lang-switcher img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
         }
 
         h1 {
             color: var(--text-heading);
             font-weight: 600;
-            font-size: 1.8em;
+            font-size: clamp(1.6em, 5vw, 1.8em);
             margin-bottom: 30px;
             text-align: center;
+            padding-right: 40px; /* Espaço para as bandeiras */
         }
 
         label {
@@ -86,7 +122,7 @@
             border-color: var(--primary-blue);
         }
 
-        button {
+        #calcButton {
             background-color: var(--primary-blue);
             color: var(--card-bg);
             border: none;
@@ -101,7 +137,7 @@
             transition: background-color 0.3s ease;
         }
 
-        button:hover {
+        #calcButton:hover {
             background-color: var(--blue-hover);
         }
 
@@ -124,6 +160,7 @@
         .action-links {
             margin-top: 20px;
             display: flex;
+            flex-wrap: wrap;
             gap: 10px;
             justify-content: center;
         }
@@ -133,7 +170,7 @@
             color: var(--card-bg);
             border: none;
             padding: 10px 20px;
-            width: auto;
+            flex-grow: 1;
             border-radius: 5px;
             font-family: 'Montserrat', sans-serif;
             font-weight: 600;
@@ -203,10 +240,18 @@
 
     <main>
         <div class="calculator-container">
-            <h1>Calculadora de Evil Energy</h1>
-            <label for="currentEnergy">Quantas Evil Energy você tem hoje?</label>
-            <input type="number" id="currentEnergy" placeholder="0" min="0">
-            <button id="calcButton" onclick="calculateDate()">Calcular Data Final</button>
+            <div class="lang-switcher">
+                <button id="lang-pt-BR" onclick="setLanguage('pt-BR')">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA5IDYiPgo8Y2xpcFBhdGggaWQ9InQiPjxwYXRoIGQ9Ik00LjUsMy40NGMwLDAsLjQ0LS4zNC40NC0uNzcsMC0uNDQtLjQ0LS43Ny0uNDQtLjc3cy0uNDQuMzMtLjQ0Ljc3YzAsLjQ0LjQ0Ljc3LjQ0Ljc3WiIvPjwvY2xpcFBhdGg+CjxyZWN0IHdpZHRoPSI5IiBoZWlnaHQ9IjYiIGZpbGw9IiMwMDk3MzkiLz4KPHBhdGggZD0iTTAsMyA0LjUsNiA5LDMgNC41LDAgMCwzWiIgZmlsbD0iI2ZmZGUyOCIvPgo8Y2lyY2xlIGN4PSI0LjUiIGN5PSIzIiByPSIxLjgiIGZpbGw9IiMwMDExNWIiLz4KPHBhdGggZD0iTTQuNSwxLjNzLjY4LjI3LjY4Ljc3YzAgLjUtLjY4Ljc3LS42OC43N3MtLjY4LS4yNy0uNjgtLjc3Yy4wMS0uNS42OC0uNzcuNjgtLjc3IiBmaWxsPSIjZmZmIi8+CjxwYXRoIGQ9Ik0xLjgsMy43N2MuMjUsMCAuMjUtMS41MSwwLTEuNTFzLS41MSwwLS41MS43NWMwLC43Ni4yNi43Ni41MS43NloiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzAwMTE1YiIgc3Ryb2tlLXdpZHRoPSIuMDciIGNsaXAtcGF0aD0idXJsKCN0KSIvPgo8L3N2Zz4=" alt="Bandeira do Brasil">
+                </button>
+                <button id="lang-en-US" onclick="setLanguage('en-US')">
+                    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGlkPSJmbGFnLWljb24tY3NzLXVzIiB2aWV3Qm94PSIwIDAgNjQwIDQ4MCI+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI1LjYgLTM4LjQpIHNjYWxlKC42ODQpIj48cGF0aCBmaWxsPSIjYjIyMjQ1IiBkPSJNMCAwaDEwMDB2MTAwaDB6bTAgMjAwdi0xMDBoMTAwMHYxMDB6bTAgMjAwdi0xMDBoMTAwMHYxMDB6bTAgMjAwdi0xMDBoMTAwMHYxMDB6bTAgMjAwdi0xMDBoMTAwMHYxMDB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTAgMTAwaDEwMDB2MTAwaDB6bTAgMjAwdi0xMDBoMTAwMHYxMDB6bTAgMjAwdi0xMDBoMTAwMHYxMDB6bTAgMjAwdi0xMDBoMTAwMHYxMDB6Ii8+PHBhdGggZmlsbD0iIzNjNmU5YiIgZD0iTTAgMGg0MDB2NTAwaDB6Ii8+PHBhdGggZmlsbD0iI2ZmZiIgZD0iTTEyMCAxMTAuMWwxOS41IDYwLjFINDAuN0wxMDQgOTEuNCA4NC4zIDMwLjlsMzUuNyA0MC4yem0xNjAgMGwxOS41IDYwLjFINDAwLjhsLTU5LjMtNjAuMy0xOS44IDYwLjYgMzUuNy00MC4zem0tODAgNDkuOWw1NS42IDQwLjEtNTkuNy02MC4yLTIwLjIgNjAuMSA0NC4zLTQwLjF6bTE2MCAwbDU1LjYgNDAuMS01OS43LTYwLjItMjAuMiA2MC4xIDQ0LjMtNDAuMXptLTgwIDUwLjVsMzUgNDAuNC01OS4zLTYwLjQtMjAuMiA2MC41IDQ0LjUtNDAuNXptMTYwIDBsMzUgNDAuNC01OS4zLTYwLjQtMjAuMiA2MC41IDQ0LjUtNDAuNXptLTgwIDUwLjJsNTkuMyA2MC4yLTM2LjItNDAuMy01NS40IDQwLjQgMjAtNjAuNHptMTYwIDBsNTkuMyA2MC4yLTM2LjItNDAuMy01NS40IDQwLjQgMjAtNjAuNHptLTgwIDUwLjVsMzUuNyA0MC4yLTIwLjEtNjAuNC01OS4yIDYwLjIgNDMuNi00MC4yem0xNjAgMGwzNS43IDQwLjItMjAuMS02MC40LTU5LjIgNjAuMiA0My42LTQwLjJ6Ii8+PC9nPjwvc3ZnPg==" alt="Flag of the USA">
+                </button>
+            </div>
+            <h1 id="main-title"></h1>
+            <label for="currentEnergy" id="input-label"></label>
+            <input type="number" id="currentEnergy" min="0">
+            <button id="calcButton" onclick="calculateDate()"></button>
             <div id="result"></div>
             <div id="calculation-details"></div>
         </div>
@@ -214,23 +259,80 @@
     </main>
 
     <script>
+        const translations = {
+            'pt-BR': {
+                title: "Calculadora de Evil Energy",
+                label: "Quantas Evil Energy você tem hoje?",
+                placeholder: "0",
+                calculateBtn: "Calcular Data Final",
+                resultText: "Você atingirá a meta em:",
+                detailsBtn: "Detalhar Cálculo",
+                hideDetailsBtn: "Ocultar Detalhes",
+                newCalcBtn: "Fazer Novo Cálculo",
+                weekKelbim: "Kelbim",
+                weekPagan: "Pagan",
+                weekCelestial: "Celestial",
+                weekText: "Semana",
+                errorMsg: "Por favor, insira um valor válido.",
+                successMsg: "Parabéns! Você já atingiu a meta."
+            },
+            'en-US': {
+                title: "Evil Energy Calculator",
+                label: "How much Evil Energy do you have today?",
+                placeholder: "0",
+                calculateBtn: "Calculate Final Date",
+                resultText: "You will reach the goal on:",
+                detailsBtn: "Show Details",
+                hideDetailsBtn: "Hide Details",
+                newCalcBtn: "New Calculation",
+                weekKelbim: "Kelbim",
+                weekPagan: "Pagan",
+                weekCelestial: "Celestial",
+                weekText: "Week",
+                errorMsg: "Please enter a valid number.",
+                successMsg: "Congratulations! You have already reached the goal."
+            }
+        };
+
+        let currentLang = 'pt-BR';
         let calculationLog = '';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            const t = translations[lang];
+
+            document.documentElement.lang = lang;
+            document.querySelector('#main-title').innerText = t.title;
+            document.querySelector('#input-label').innerText = t.label;
+            document.querySelector('#currentEnergy').placeholder = t.placeholder;
+            document.querySelector('#calcButton').innerText = t.calculateBtn;
+
+            document.querySelectorAll('.lang-switcher button').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`#lang-${lang}`).classList.add('active');
+            
+            const resultDiv = document.getElementById('result');
+            if(resultDiv.innerHTML !== '') {
+                resetCalculator();
+            }
+        }
 
         function toggleDetails() {
             const detailsDiv = document.getElementById('calculation-details');
             const toggleButton = document.getElementById('details-toggle');
+            const t = translations[currentLang];
 
             if (detailsDiv.style.display === 'block') {
                 detailsDiv.style.display = 'none';
-                toggleButton.innerText = 'Detalhar Cálculo';
+                toggleButton.innerText = t.detailsBtn;
             } else {
                 detailsDiv.innerHTML = calculationLog;
                 detailsDiv.style.display = 'block';
-                toggleButton.innerText = 'Ocultar Detalhes';
+                toggleButton.innerText = t.hideDetailsBtn;
             }
         }
         
         function resetCalculator() {
+            const t = translations[currentLang];
             const resultDiv = document.getElementById('result');
             const detailsDiv = document.getElementById('calculation-details');
             const inputField = document.getElementById('currentEnergy');
@@ -241,11 +343,13 @@
             detailsDiv.innerHTML = '';
             detailsDiv.style.display = 'none';
             calcButton.style.display = 'block';
+            calcButton.innerText = t.calculateBtn;
             inputField.disabled = false;
             inputField.focus();
         }
 
         function calculateDate() {
+            const t = translations[currentLang];
             const TARGET = 700;
             const DROP_AMOUNT = 15;
             const resultDiv = document.getElementById('result');
@@ -261,13 +365,13 @@
             calculationLog = '<ul>';
 
             if (isNaN(currentEnergy) || currentEnergy < 0) {
-                resultDiv.innerHTML = "Por favor, insira um valor válido.";
+                resultDiv.innerHTML = t.errorMsg;
                 resultDiv.style.color = '#dc3545';
                 return;
             }
 
             if (currentEnergy >= TARGET) {
-                resultDiv.innerHTML = "Parabéns! Você já atingiu a meta.";
+                resultDiv.innerHTML = t.successMsg;
                 resultDiv.style.color = '#28a745';
                 return;
             }
@@ -310,12 +414,13 @@
                 const isGoalReached = (energyCollected >= energyNeeded);
 
                 if (isWeekEnd || isGoalReached) {
-                    let weekTypeName = (weekType === 0) ? 'Celestial' : (weekType === 1) ? 'Kelbim' : 'Pagan';
-                    let startDateFormatted = weekStartDate.toLocaleDateString('pt-BR', dateOptions);
-                    let endDateFormatted = currentDate.toLocaleDateString('pt-BR', dateOptions);
-                    let style = (weekTypeName === 'Celestial') ? 'style="color: #c0392b;"' : '';
+                    const weekTypeNames = [t.weekCelestial, t.weekKelbim, t.weekPagan];
+                    let weekTypeName = weekTypeNames[weekType];
+                    let startDateFormatted = weekStartDate.toLocaleDateString(currentLang, dateOptions);
+                    let endDateFormatted = currentDate.toLocaleDateString(currentLang, dateOptions);
+                    let style = (weekTypeName === t.weekCelestial) ? 'style="color: #c0392b;"' : '';
 
-                    calculationLog += `<li ${style}><strong>Semana ${startDateFormatted} a ${endDateFormatted} (${weekTypeName}):</strong> +${energyCollectedThisWeek} Evil Energy</li>`;
+                    calculationLog += `<li ${style}><strong>${t.weekText} ${startDateFormatted} - ${endDateFormatted} (${weekTypeName}):</strong> +${energyCollectedThisWeek} Evil Energy</li>`;
                     
                     weekStartDate = new Date(currentDate.getTime());
                     weekStartDate.setDate(weekStartDate.getDate() + 1);
@@ -333,20 +438,25 @@
             calculationLog += '</ul>';
 
             const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-            const formattedDate = finalDate.toLocaleDateString('pt-BR', options);
+            const formattedDate = finalDate.toLocaleDateString(currentLang, options);
 
             resultDiv.innerHTML = `
-                Você atingirá a 700 Evil em: 
+                ${t.resultText}
                 <span class="date">${formattedDate}</span>
                 <div class="action-links">
-                    <button id="details-toggle" class="secondary-btn" onclick="toggleDetails()">Detalhar Cálculo</button>
-                    <button class="secondary-btn" onclick="resetCalculator()">Fazer Novo Cálculo</button>
+                    <button id="details-toggle" class="secondary-btn" onclick="toggleDetails()">${t.detailsBtn}</button>
+                    <button class="secondary-btn" onclick="resetCalculator()">${t.newCalcBtn}</button>
                 </div>
             `;
             
             inputField.disabled = true;
             calcButton.style.display = 'none';
         }
+
+        // Inicia a página com o idioma padrão
+        window.onload = () => {
+            setLanguage('pt-BR');
+        };
     </script>
 
 </body>
