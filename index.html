@@ -32,12 +32,68 @@
             background-color: var(--primary-bg);
             color: var(--text-dark);
             font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 1rem;
+        }
+        
+        /* --- Estilos do Menu Flutuante --- */
+        #menu-toggle {
+            position: fixed;
+            top: 15px;
+            left: 15px;
+            z-index: 1001;
+            background: var(--card-bg);
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        #floating-menu {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 250px;
+            height: 100%;
+            background: var(--card-bg);
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
+            z-index: 1000;
+            padding-top: 60px;
+        }
+        #floating-menu.open {
+            transform: translateX(0);
+        }
+        #floating-menu ul {
+            list-style: none;
+            padding: 0;
             margin: 0;
-            padding: 1rem;
+        }
+        #floating-menu a {
+            display: block;
+            padding: 15px 20px;
+            color: var(--text-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.2s;
+        }
+        #floating-menu a:hover {
+            background-color: var(--primary-bg);
+        }
+
+        main {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            width: 100%;
         }
 
         .calculator-container {
@@ -93,7 +149,8 @@
             font-size: clamp(1.6em, 5vw, 1.8em);
             margin-bottom: 30px;
             text-align: center;
-            padding-right: 40px; /* Espaço para as bandeiras */
+            padding-right: 40px;
+            padding-left: 40px;
         }
 
         label {
@@ -117,11 +174,6 @@
             transition: border-color 0.3s;
         }
 
-        input[type="number"]:focus {
-            outline: none;
-            border-color: var(--primary-blue);
-        }
-
         #calcButton {
             background-color: var(--primary-blue);
             color: var(--card-bg);
@@ -136,11 +188,7 @@
             cursor: pointer;
             transition: background-color 0.3s ease;
         }
-
-        #calcButton:hover {
-            background-color: var(--blue-hover);
-        }
-
+        
         #result {
             margin-top: 30px;
             font-size: 1.1em;
@@ -179,10 +227,6 @@
             transition: background-color 0.3s ease;
         }
 
-        .secondary-btn:hover {
-            background-color: var(--gray-hover);
-        }
-
         #calculation-details {
             display: none;
             margin-top: 20px;
@@ -199,14 +243,6 @@
             list-style-type: none;
         }
 
-        #calculation-details li {
-            margin-bottom: 8px;
-            font-size: 0.9em;
-            color: #444;
-            padding: 5px;
-            border-radius: 3px;
-        }
-
         footer {
             margin-top: 20px;
             padding: 10px;
@@ -215,28 +251,28 @@
             text-align: center;
         }
 
-        /* --- Media Queries para Responsividade --- */
         @media (max-width: 576px) {
             .calculator-container {
-                padding: 30px 25px; /* Reduz o padding lateral */
+                padding: 30px 25px;
             }
-
-            h1 {
-                font-size: 1.6em;
-            }
-
             .action-links {
-                flex-direction: column; /* Empilha os botões */
+                flex-direction: column;
                 align-items: stretch;
-            }
-
-            .secondary-btn {
-                width: 100%;
             }
         }
     </style>
 </head>
 <body>
+    
+    <button id="menu-toggle" aria-label="Abrir Menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+    </button>
+    
+    <nav id="floating-menu">
+        <ul>
+            <li><a href="https://ipsicol.github.io/exp/" data-key="expCalculatorLink"></a></li>
+        </ul>
+    </nav>
 
     <main>
         <div class="calculator-container">
@@ -265,32 +301,34 @@
                 label: "Quantas Evil Energy você tem hoje?",
                 placeholder: "0",
                 calculateBtn: "Calcular Data Final",
-                resultText: "Você atingirá a meta em:",
+                resultText: "Você atingirá a 700 Evil em:",
                 detailsBtn: "Detalhar Cálculo",
                 hideDetailsBtn: "Ocultar Detalhes",
-                newCalcBtn: "Fazer Novo Cálculo",
+                newCalcBtn: "Refazer Cálculo",
                 weekKelbim: "Kelbim",
                 weekPagan: "Pagan",
                 weekCelestial: "Celestial",
                 weekText: "Semana",
                 errorMsg: "Por favor, insira um valor válido.",
-                successMsg: "Parabéns! Você já atingiu a meta."
+                successMsg: "Parabéns! Você já atingiu a meta.",
+                expCalculatorLink: "Calculadora de EXP"
             },
             'en-US': {
                 title: "Evil Energy Calculator",
                 label: "How much Evil Energy do you have today?",
                 placeholder: "0",
                 calculateBtn: "Calculate Final Date",
-                resultText: "You will reach the goal on:",
+                resultText: "You will reach the 700 Evil on:",
                 detailsBtn: "Show Details",
                 hideDetailsBtn: "Hide Details",
-                newCalcBtn: "New Calculation",
+                newCalcBtn: "Recalculate",
                 weekKelbim: "Kelbim",
                 weekPagan: "Pagan",
                 weekCelestial: "Celestial",
                 weekText: "Week",
                 errorMsg: "Please enter a valid number.",
-                successMsg: "Congratulations! You have already reached the goal."
+                successMsg: "Congratulations! You have already reached the goal.",
+                expCalculatorLink: "EXP Calculator"
             }
         };
 
@@ -306,6 +344,7 @@
             document.querySelector('#input-label').innerText = t.label;
             document.querySelector('#currentEnergy').placeholder = t.placeholder;
             document.querySelector('#calcButton').innerText = t.calculateBtn;
+            document.querySelector('[data-key="expCalculatorLink"]').innerText = t.expCalculatorLink;
 
             document.querySelectorAll('.lang-switcher button').forEach(btn => btn.classList.remove('active'));
             document.querySelector(`#lang-${lang}`).classList.add('active');
@@ -452,6 +491,14 @@
             inputField.disabled = true;
             calcButton.style.display = 'none';
         }
+        
+        // Lógica para o menu flutuante
+        const menuToggle = document.getElementById('menu-toggle');
+        const floatingMenu = document.getElementById('floating-menu');
+        
+        menuToggle.addEventListener('click', () => {
+            floatingMenu.classList.toggle('open');
+        });
 
         // Inicia a página com o idioma padrão
         window.onload = () => {
